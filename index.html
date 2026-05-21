@@ -1063,6 +1063,196 @@
                 text-align: center;
             }
         }
+
+        /* -------------------------------------------------- */
+        /* Scroll-Triggered Ambient Background */
+        /* -------------------------------------------------- */
+        .scroll-bg-container {
+            position: fixed;
+            right: 6%;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 280px;
+            height: 380px;
+            border: 1px solid var(--border-color);
+            z-index: -1;
+            pointer-events: none;
+            overflow: hidden;
+            opacity: 0.12; /* Subtle ambient backdrop */
+            background-color: var(--bg-primary);
+            transition: opacity 0.8s cubic-bezier(0.25, 1, 0.5, 1), border-color 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        .scroll-bg-image {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            filter: grayscale(100%) contrast(1.1);
+            opacity: 0;
+            transform: scale(1.04);
+            transition: opacity 1.2s cubic-bezier(0.25, 1, 0.5, 1), transform 1.2s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        .scroll-bg-image.active {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        /* -------------------------------------------------- */
+        /* Curated Inspiration - Floating Music Widget */
+        /* -------------------------------------------------- */
+        .music-toggle-btn {
+            position: fixed;
+            left: 30px;
+            bottom: 30px;
+            width: 44px;
+            height: 44px;
+            background: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            font-size: 1.1rem;
+            transition: var(--transition-smooth);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .music-toggle-btn:hover {
+            border-color: var(--text-primary);
+            background: var(--text-primary);
+            color: var(--bg-primary);
+        }
+
+        .music-toggle-btn.active {
+            background: var(--text-primary);
+            color: var(--bg-primary);
+            border-color: var(--text-primary);
+        }
+
+        .music-toggle-btn i.spinning {
+            animation: music-spin 4s linear infinite;
+        }
+
+        @keyframes music-spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .music-widget-panel {
+            position: fixed;
+            left: 30px;
+            bottom: 85px;
+            width: 340px;
+            height: 485px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-primary);
+            z-index: 999;
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(15px);
+            transition: opacity 0.4s cubic-bezier(0.25, 1, 0.5, 1), transform 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .music-widget-panel.open {
+            opacity: 1;
+            pointer-events: auto;
+            transform: translateY(0);
+        }
+
+        .music-widget-header {
+            padding: 0.75rem 1rem;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--bg-secondary);
+        }
+
+        .music-widget-title {
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            color: var(--text-secondary);
+        }
+
+        .music-widget-close {
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            line-height: 1;
+            padding: 0;
+        }
+
+        .music-widget-close:hover {
+            color: var(--text-primary);
+        }
+
+        .music-widget-body {
+            flex-grow: 1;
+            width: 100%;
+            height: 450px;
+            overflow: hidden;
+            background: transparent;
+        }
+
+        .music-widget-body iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            background: transparent;
+        }
+
+        /* Responsive styling for layout adaptations */
+        @media (max-width: 1100px) {
+            .scroll-bg-container {
+                right: 3%;
+                width: 220px;
+                height: 300px;
+                opacity: 0.08;
+            }
+        }
+
+        @media (max-width: 968px) {
+            .scroll-bg-container {
+                position: fixed;
+                top: 0;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                width: 100%;
+                height: 100%;
+                transform: none;
+                opacity: 0.04; /* Very subtle full-screen watermark behind sections on smaller screens */
+                border: none;
+                z-index: -2;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .music-widget-panel {
+                left: 15px;
+                right: 15px;
+                width: auto;
+                bottom: 85px;
+            }
+            .music-toggle-btn {
+                left: 15px;
+                bottom: 25px;
+            }
+        }
     </style>
 </head>
 
@@ -1491,6 +1681,27 @@
         </div>
     </footer>
 
+    <!-- Scroll-Triggered Background Gallery -->
+    <div class="scroll-bg-container">
+        <div class="scroll-bg-image active" style="background-image: url('art_bg1.jpg');"></div>
+        <div class="scroll-bg-image" style="background-image: url('art_bg2.jpg');"></div>
+        <div class="scroll-bg-image" style="background-image: url('art_bg3.jpg');"></div>
+    </div>
+
+    <!-- Floating Music Widget -->
+    <button id="music-toggle-btn" class="music-toggle-btn" aria-label="Curated Playlist">
+        <i class="fa-solid fa-music"></i>
+    </button>
+    <div id="music-widget-panel" class="music-widget-panel">
+        <div class="music-widget-header">
+            <span class="music-widget-title">CURATED INSPIRATION</span>
+            <button id="music-widget-close" class="music-widget-close" aria-label="Close Playlist">&times;</button>
+        </div>
+        <div class="music-widget-body">
+            <iframe allow="autoplay *; encrypted-media *;" frameborder="0" height="450" style="width:100%;max-width:660px;overflow:hidden;background:transparent;" sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-storage-access-by-user-activation allow-top-navigation-by-user-activation" src="https://embed.music.apple.com/kr/playlist/pli/pl.u-DdANrX3u0EJB4gX"></iframe>
+        </div>
+    </div>
+
     <!-- Scripts Block -->
     <script>
         document.getElementById('current-year').textContent = new Date().getFullYear();
@@ -1689,6 +1900,100 @@
                 top: 0,
                 behavior: 'smooth'
             });
+        });
+
+        // 9. Scroll-Triggered Gallery Background Transition
+        const bgImages = document.querySelectorAll('.scroll-bg-image');
+        const contentSections = [
+            document.getElementById('home'),
+            document.getElementById('about'),
+            document.getElementById('projects'),
+            document.getElementById('experience'),
+            document.getElementById('contact')
+        ];
+
+        function updateBackgroundOnScroll() {
+            let activeIdx = -1;
+            const scrollPos = window.scrollY + (window.innerHeight * 0.45);
+
+            // Find current section index based on scroll position
+            contentSections.forEach((sect, idx) => {
+                if (sect && scrollPos >= sect.offsetTop) {
+                    if (idx === 0) {
+                        activeIdx = -1; // Hero/Home section: clean state, hide backgrounds
+                    } else if (idx === 1) {
+                        activeIdx = 0; // About section -> art_bg1.jpg
+                    } else if (idx === 2) {
+                        activeIdx = 1; // Projects section -> art_bg2.jpg
+                    } else if (idx >= 3) {
+                        activeIdx = 2; // Experience & Contact -> art_bg3.jpg
+                    }
+                }
+            });
+
+            // Update active states for the slides
+            bgImages.forEach((img, i) => {
+                if (i === activeIdx) {
+                    img.classList.add('active');
+                } else {
+                    img.classList.remove('active');
+                }
+            });
+
+            const bgContainer = document.querySelector('.scroll-bg-container');
+            if (bgContainer) {
+                if (activeIdx === -1) {
+                    bgContainer.style.opacity = '0';
+                    bgContainer.style.transform = 'translateY(-50%) scale(0.95)';
+                } else {
+                    // Match CSS variables for ambient background feel
+                    if (window.innerWidth > 968) {
+                        bgContainer.style.opacity = '0.12';
+                        bgContainer.style.transform = 'translateY(-50%) scale(1)';
+                    } else {
+                        bgContainer.style.opacity = '0.04';
+                        bgContainer.style.transform = 'none';
+                    }
+                }
+            }
+        }
+
+        window.addEventListener('scroll', updateBackgroundOnScroll, { passive: true });
+        window.addEventListener('resize', updateBackgroundOnScroll, { passive: true });
+        
+        // Initial invocation to set the state on page load
+        updateBackgroundOnScroll();
+
+        // 10. Apple Music Widget Panel Toggle
+        const musicToggleBtn = document.getElementById('music-toggle-btn');
+        const musicWidgetPanel = document.getElementById('music-widget-panel');
+        const musicWidgetClose = document.getElementById('music-widget-close');
+        const musicIcon = musicToggleBtn.querySelector('i');
+
+        musicToggleBtn.addEventListener('click', () => {
+            const isOpen = musicWidgetPanel.classList.toggle('open');
+            musicToggleBtn.classList.toggle('active', isOpen);
+            
+            if (isOpen) {
+                musicIcon.className = 'fa-solid fa-compact-disc spinning';
+            } else {
+                musicIcon.className = 'fa-solid fa-music';
+            }
+        });
+
+        musicWidgetClose.addEventListener('click', () => {
+            musicWidgetPanel.classList.remove('open');
+            musicToggleBtn.classList.remove('active');
+            musicIcon.className = 'fa-solid fa-music';
+        });
+
+        // Close on Escape key press
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && musicWidgetPanel.classList.contains('open')) {
+                musicWidgetPanel.classList.remove('open');
+                musicToggleBtn.classList.remove('active');
+                musicIcon.className = 'fa-solid fa-music';
+            }
         });
     </script>
 </body>
